@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atipong Sojirat | Portfolio</title>
+<style>
+:root{--bg:#0b1020;--card:#141a2e;--line:#1f2742;--a:#00d4ff;--b:#7c5cff;--t:#e6e9f2;--m:#9aa3b8}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--t);line-height:1.6}
+a{color:var(--a);text-decoration:none}
+nav{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px 8%;background:rgba(11,16,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .logo{font-weight:700;color:var(--a)}
+nav .links a{color:var(--m);margin-left:20px;font-size:.95rem}
+nav .links a:hover{color:var(--a)}
+section{padding:80px 8%}
+.hero{min-height:88vh;display:flex;align-items:center;gap:50px;flex-wrap:wrap}
+.avatar{width:230px;height:230px;border-radius:50%;border:4px solid var(--a);box-shadow:0 0 40px rgba(0,212,255,.3);overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--card);font-size:4rem;font-weight:700;color:var(--a);flex-shrink:0}
+.avatar img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.hero h1{font-size:2.8rem;line-height:1.2}
+.hero h1 span{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .thai{color:var(--m);margin-top:4px}
+.hero h2{font-weight:400;color:var(--a);margin:10px 0 14px;font-size:1.2rem}
+.hero p{max-width:580px;color:var(--m)}
+.btn{display:inline-block;margin:20px 10px 0 0;padding:12px 26px;border-radius:30px;font-weight:600;background:linear-gradient(90deg,var(--a),var(--b));color:#fff}
+.btn.outline{background:none;border:2px solid var(--a);color:var(--a)}
+.title{font-size:2rem;margin-bottom:30px}
+.title::after{content:"";display:block;width:60px;height:4px;margin-top:8px;border-radius:2px;background:var(--a)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px}
+.card{background:var(--card);padding:24px;border-radius:14px;border:1px solid var(--line);transition:.3s}
+.card:hover{transform:translateY(-6px);border-color:var(--a)}
+.card h4{color:var(--a);font-size:1.15rem;margin-bottom:8px}
+.card p,.card li{color:var(--m);font-size:.95rem}
+.card ul{margin:10px 0 0 18px}
+.tag{display:inline-block;margin:6px 6px 0 0;padding:4px 12px;border-radius:12px;font-size:.82rem;background:var(--line);color:var(--a)}
+.big{font-size:2.4rem;font-weight:700;color:var(--a)}
+footer{text-align:center;padding:30px;color:var(--m);border-top:1px solid var(--line);font-size:.9rem}
+@media(max-width:700px){nav .links{display:none}.hero{justify-content:center;text-align:center}.hero p{margin:auto}.hero h1{font-size:2rem}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Atipong Sojirat</div>
+  <div class="links">
+    <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a>
+    <a href="#achievements">Achievements</a><a href="#education">Education</a><a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="avatar"><img src="photo.jpg" alt="Atipong Sojirat" onerror="this.remove();this.parentNode&&0" onload=""><span id="initials" style="display:none">AS</span></div>
+  <div>
+    <h1>Hi, I'm <span>Atipong Sojirat</span></h1>
+    <div class="thai">อติพงศ์ โศจิรัตน์</div>
+    <h2>Student · Engineering · Robotics · Computer Science · Software</h2>
+    <p>Student at Triamudom Suksa Pattanakarn Suvarnabhumi School (TUPP), building hardware gadgets and web apps that solve real problems.</p>
+    <a class="btn" href="#projects">View Projects</a>
+    <a class="btn outline" href="https://github.com/ohmsjackz" target="_blank">GitHub</a>
+  </div>
+</section>
+
+<section id="about">
+  <h3 class="title">About Me</h3>
+  <p style="max-width:800px;color:var(--m);font-size:1.05rem">
+    I'm a student at TUPP passionate about engineering, robotics, computer science, and software.
+    I enjoy combining electronics and code — from building a car safety device that alerts families in emergencies,
+    to developing full-stack web applications with modern cloud tools.
+  </p>
+</section>
+
+<section id="skills">
+  <h3 class="title">Skills</h3>
+  <div class="grid">
+    <div class="card"><h4>Programming Languages</h4>
+      <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+      <span class="tag">Python</span><span class="tag">C</span><span class="tag">C++</span><span class="tag">Arduino (.ino)</span><span class="tag">SQL</span>
+    </div>
+    <div class="card"><h4>Hardware & Design</h4>
+      <span class="tag">Arduino</span><span class="tag">KiCad</span><span class="tag">SketchUp</span>
+    </div>
+    <div class="card"><h4>Cloud & Deployment</h4>
+      <span class="tag">GitHub</span><span class="tag">Cloudflare</span><span class="tag">Supabase</span>
+      <span class="tag">Vercel</span><span class="tag">Netlify</span>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <h3 class="title">Projects</h3>
+  <div class="grid">
+    <div class="card"><h4>SafeDrive</h4>
+      <p>A gadget that detects when your car is in danger and sends an alert to your family.</p>
+      <ul>
+        <li>High temperature detection</li>
+        <li>High CO₂ level detection</li>
+        <li>Car flip detection</li>
+        <li>Sends the car's location</li>
+      </ul>
+      <span class="tag">Hardware</span><span class="tag">Sensors</span><span class="tag">Safety</span>
+    </div>
+    <div class="card"><h4>Anime Tracker Web App</h4>
+      <p>A web app for tracking anime, with a cloud database and online deployment.</p>
+      <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+      <span class="tag">SQL</span><span class="tag">Supabase</span><span class="tag">Vercel</span>
+    </div>
+  </div>
+</section>
+
+<section id="achievements">
+  <h3 class="title">Achievements</h3>
+  <div class="grid">
+    <div class="card"><div class="big">🥈</div><h4>Silver Medal</h4><p>WRO Thailand (World Robot Olympiad)</p></div>
+    <div class="card"><div class="big">#19</div><h4>Ranked No. 19</h4><p>TUMSO</p></div>
+    <div class="card"><div class="big">🥉</div><h4>Bronze Medal – Water Polo</h4><p>SEA Age Group Championships 2026, Malaysia</p></div>
+  </div>
+</section>
+
+<section id="education">
+  <h3 class="title">Education</h3>
+  <div class="grid">
+    <div class="card"><h4>Triamudom Suksa Pattanakarn Suvarnabhumi School (TUPP)</h4>
+      <p>Student</p><div class="big" style="font-size:1.8rem;margin-top:8px">GPA 4.00</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h3 class="title">Contact</h3>
+  <div class="grid" id="contact-list"></div>
+</section>
+
+<footer>© <span id="year"></span> Atipong Sojirat</footer>
+
+<script>
+/* ==== PUT YOUR EMAIL AND PHONE HERE (leave "" to hide) ==== */
+const CONTACT = {
+  Email: "",
+  Phone: "",
+  GitHub: "https://github.com/ohmsjackz"
+};
+/* ========================================================= */
+
+document.getElementById("contact-list").innerHTML = Object.entries(CONTACT)
+  .filter(([k, v]) => v.trim() !== "")
+  .map(([k, v]) => {
+    const link = k === "Email" ? "mailto:" + v : k === "Phone" ? "tel:" + v.replace(/\s|-/g, "") : v;
+    const label = k === "GitHub" ? "@ohmsjackz" : v;
+    return `<div class="card"><h4>${k}</h4><p><a href="${link}" target="_blank">${label}</a></p></div>`;
+  }).join("");
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+/* Show initials if photo.jpg is missing */
+const img = document.querySelector(".avatar img");
+function showInitials(){ document.querySelector(".avatar").textContent = "AS"; }
+if (img && img.complete && img.naturalWidth === 0) showInitials();
+img && img.addEventListener("error", showInitials);
+</script>
+</body>
+</html>
