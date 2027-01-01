@@ -18,18 +18,22 @@
 :root{--bg:#fff;--bg2:#f5f5f7;--card:#fff;--text:#1d1d1f;--muted:#6e6e73;--line:#d2d2d7;--accent:#0071e3;--nav:rgba(255,255,255,.72);color-scheme:light}
 [data-theme=dark]{--bg:#000;--bg2:#0d0d0f;--card:#1c1c1e;--text:#f5f5f7;--muted:#a1a1a6;--line:#2c2c2e;--accent:#2997ff;--nav:rgba(0,0,0,.72);color-scheme:dark}
 *{margin:0;padding:0;box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue","Noto Sans Thai",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
 
-nav{position:sticky;top:0;z-index:10;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100% - 980px)/2));background:var(--nav);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
-nav .logo{font-weight:600;font-size:1rem}
-nav .links{display:flex;align-items:center;gap:22px}
-nav .links a{color:var(--text);opacity:.8;font-size:.8rem}
-nav .links a:hover{opacity:1;text-decoration:none}
-#theme{background:none;border:1px solid var(--line);color:var(--text);border-radius:980px;padding:5px 14px;font-size:.78rem;cursor:pointer;font-family:inherit}
-#theme:hover{border-color:var(--accent)}
+nav{position:sticky;top:0;z-index:10;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 max(22px,calc((100% - 980px)/2));background:var(--nav);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+nav .logo{font-weight:600;font-size:1rem;white-space:nowrap}
+nav .tabs{display:flex;gap:22px}
+nav .tabs a{color:var(--text);opacity:.8;font-size:.8rem;white-space:nowrap}
+nav .tabs a:hover{opacity:1;text-decoration:none}
+nav .tabs a.active{opacity:1;color:var(--accent)}
+body:not(.authed) nav .tabs a.priv::after{content:" 🔒";font-size:.75em}
+nav .actions{display:flex;gap:8px}
+.pill{background:none;border:1px solid var(--line);color:var(--text);border-radius:980px;padding:5px 14px;font-size:.78rem;cursor:pointer;font-family:inherit;white-space:nowrap}
+.pill:hover{border-color:var(--accent)}
 
 section{padding:110px 22px}
 .wrap{max-width:980px;margin:0 auto}
@@ -75,9 +79,34 @@ h2{font-size:clamp(2rem,5vw,3rem);font-weight:700;letter-spacing:-.015em;text-al
 
 footer{text-align:center;padding:30px 22px;color:var(--muted);font-size:.8rem;border-top:1px solid var(--line)}
 
+/* ---------- Private pages ---------- */
+.private{padding-top:70px;min-height:75vh}
+.private .sub{margin-bottom:36px}
+label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:16px}
+input,textarea,select{display:block;width:100%;margin-top:6px;padding:11px 14px;font:inherit;font-size:1rem;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:12px}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,113,227,.2)}
+textarea{resize:vertical}
+button.btn{border:0;cursor:pointer;font-family:inherit}
+button.btn:disabled{opacity:.5;cursor:default}
+.btn.sm{padding:6px 14px;font-size:.8rem}
+.btn.danger{color:#ff3b30;border-color:#ff3b30}
+.login{max-width:420px;margin:0 auto}
+.login .btn{width:100%}
+.editor{margin-bottom:24px;scroll-margin-top:110px}
+.login:hover,.editor:hover{transform:none}
+.toolbar{display:flex;gap:12px;margin-bottom:24px}
+.toolbar input{flex:1;width:auto;min-width:0;margin:0;border-radius:980px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.card p b{color:var(--text);font-weight:600}
+.card .body{white-space:pre-wrap;color:var(--text);margin-top:10px}
+.card .link{display:inline-block;margin-top:12px}
+.stars{color:#f5a623;letter-spacing:2px}
+.msg{text-align:center;color:var(--muted);margin-top:24px}
+.msg:empty{display:none}
+
 .js .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
 .js .reveal.show{opacity:1;transform:none}
-@media(max-width:760px){nav .links a{display:none}}
+@media(max-width:760px){nav{flex-wrap:wrap;padding-top:8px;padding-bottom:8px}nav .tabs{order:3;width:100%;overflow-x:auto;gap:18px}}
 @media(prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -85,16 +114,20 @@ footer{text-align:center;padding:30px 22px;color:var(--muted);font-size:.8rem;bo
 
 <nav>
   <div class="logo">Atipong Sojirat</div>
-  <div class="links">
-    <a href="#about">About</a>
-    <a href="#skills">Skills</a>
-    <a href="#projects">Projects</a>
-    <a href="#achievements">Achievements</a>
-    <a href="#education">Education</a>
-    <a href="#contact">Contact</a>
-    <button id="theme" type="button" aria-label="Toggle light and dark mode">Dark mode</button>
+  <div class="tabs">
+    <a href="#portfolio" data-tab="portfolio">Portfolio</a>
+    <a href="#competitions" data-tab="competitions" class="priv">Competitions</a>
+    <a href="#guides" data-tab="guides" class="priv">Guides</a>
+    <a href="#notes" data-tab="notes" class="priv">Notes</a>
+  </div>
+  <div class="actions">
+    <button id="theme" class="pill" type="button" aria-label="Toggle light and dark mode">Dark mode</button>
+    <button id="auth" class="pill" type="button">Log in</button>
   </div>
 </nav>
+
+<!-- ================= PUBLIC: PORTFOLIO (no login) ================= -->
+<main id="page-portfolio">
 
 <section class="hero">
   <div class="wrap reveal">
@@ -217,15 +250,82 @@ footer{text-align:center;padding:30px 22px;color:var(--muted);font-size:.8rem;bo
   </div>
 </section>
 
+</main>
+
+<!-- ================= PRIVATE: login required ================= -->
+<main id="page-private" hidden>
+  <section class="private">
+    <div class="wrap">
+      <h2 id="p-title">Private</h2>
+      <p class="sub" id="p-sub"></p>
+
+      <form id="login" class="card login" hidden>
+        <label>Email<input id="email" type="email" autocomplete="username" required></label>
+        <label>Password<input id="password" type="password" autocomplete="current-password" required></label>
+        <button class="btn" type="submit">Log in</button>
+      </form>
+
+      <div id="app" hidden>
+        <div class="toolbar">
+          <input id="search" type="search" placeholder="Search" aria-label="Search">
+          <button id="add" class="btn" type="button">+ Add</button>
+        </div>
+        <form id="editor" class="card editor" hidden></form>
+        <div id="items" class="grid"></div>
+      </div>
+
+      <p id="msg" class="msg" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+
 <footer>© <span id="year"></span> Atipong Sojirat</footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-/* ===== TYPE YOUR EMAIL AND PHONE HERE (leave "" to hide) ===== */
+/* ===== 1) SUPABASE: dashboard → Connect (or Settings → API Keys) =====
+   Use the Project URL + publishable key (sb_publishable_…). That key is meant to be public:
+   Row Level Security protects your data. NEVER paste the secret / service_role key here. */
+const SUPABASE_URL = "https://YOUR-PROJECT.supabase.co";
+const SUPABASE_KEY = "YOUR-PUBLISHABLE-KEY";
+
+/* ===== 2) CONTACT: leave "" to hide ===== */
 const CONTACT = {
-  Email: "",            // e.g. "name@example.com"
-  Phone: "",            // e.g. "081-234-5678"
+  Email: "",            // e.g. "****@*******.***"
+  Phone: "",            // e.g. "***-***-****"
   GitHub: "https://github.com/ohmsjackz"
 };
+
+/* ===== 3) PRIVATE TABS =====
+   New tab: copy the "notes" entry with a new key + kind (e.g. tasks → kind "task"),
+   then add <a href="#tasks" data-tab="tasks" class="priv">Tasks</a> to the nav. No SQL needed. */
+const NOTE_FIELDS = [
+  { key: "title", label: "Title", required: true },
+  { key: "category", label: "Category", type: "tag" },
+  { key: "body", label: "Content", type: "textarea" },
+  { key: "link", label: "Link", type: "url" }
+];
+const TABS = {
+  competitions: {
+    title: "Competitions", sub: "STEM competitions for my portfolio.", noun: "competition",
+    table: "competitions", order: "priority",
+    fields: [
+      { key: "name", label: "Name", required: true },
+      { key: "status", label: "Status", type: "select", options: ["Planned", "Registered", "Done", "Skipped"] },
+      { key: "deadline", label: "Deadline", type: "date" },
+      { key: "priority", label: "Priority", type: "stars" },
+      { key: "frequency", label: "Frequency" },
+      { key: "cost", label: "Cost" },
+      { key: "notes", label: "Notes", type: "textarea" },
+      { key: "link", label: "Link", type: "url" }
+    ]
+  },
+  guides: { title: "Guides", sub: "Tutorials and how-tos I want to keep.", noun: "guide",
+            table: "notes", filter: { kind: "guide" }, order: "updated_at", fields: NOTE_FIELDS },
+  notes:  { title: "Notes", sub: "Ideas, to-dos and everything else.", noun: "note",
+            table: "notes", filter: { kind: "note" }, order: "updated_at", fields: NOTE_FIELDS }
+};
+const BADGE = { Planned: "rank", Registered: "gold", Done: "bronze", Skipped: "silver" };
 /* ============================================================== */
 
 // Build contact cards safely (no raw HTML injection)
@@ -248,10 +348,10 @@ document.getElementById("year").textContent = new Date().getFullYear();
 
 // Light / dark mode toggle
 const root = document.documentElement;
-const btn = document.getElementById("theme");
-const setLabel = () => btn.textContent = root.dataset.theme === "dark" ? "Light mode" : "Dark mode";
+const themeBtn = document.getElementById("theme");
+const setLabel = () => themeBtn.textContent = root.dataset.theme === "dark" ? "Light mode" : "Dark mode";
 setLabel();
-btn.addEventListener("click", () => {
+themeBtn.addEventListener("click", () => {
   root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
   localStorage.setItem("theme", root.dataset.theme);
   setLabel();
@@ -261,7 +361,168 @@ btn.addEventListener("click", () => {
 const io = new IntersectionObserver(entries => {
   entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("show"); io.unobserve(e.target); } });
 }, { threshold: 0.12 });
-document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+document.querySelectorAll(".reveal").forEach(n => io.observe(n));
+
+/* ===== Private area: Supabase Auth + Row Level Security ===== */
+const $ = id => document.getElementById(id);
+const configured = !SUPABASE_URL.includes("YOUR-PROJECT");
+const sb = configured && window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+const pagePortfolio = $("page-portfolio"), pagePrivate = $("page-private"), loginForm = $("login"), app = $("app"),
+      editor = $("editor"), items = $("items"), search = $("search"), msg = $("msg"), authBtn = $("auth");
+let session = null, authReady = !sb, current = null, rows = null, editing = null, loadId = 0;
+
+const say = t => { msg.textContent = t; };
+const isTab = h => Object.prototype.hasOwnProperty.call(TABS, h);
+function el(tag, props = {}, ...kids) { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; }
+function safeUrl(u) { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : ""; } catch { return ""; } }
+
+function route() {
+  const h = location.hash.slice(1), tab = isTab(h) ? h : "portfolio";
+  document.querySelectorAll("nav .tabs a").forEach(a => a.classList.toggle("active", a.dataset.tab === tab));
+  pagePortfolio.hidden = tab !== "portfolio";
+  pagePrivate.hidden = tab === "portfolio";
+  if (tab === "portfolio") return;
+
+  const cfg = TABS[tab], sub = $("p-sub");
+  $("p-title").textContent = cfg.title;
+  loginForm.hidden = app.hidden = true;
+  say("");
+  if (!sb) { sub.textContent = configured ? "Couldn't load Supabase. Check your connection." : "Add your Supabase URL and key in the script to unlock this page."; return; }
+  if (!authReady) { sub.textContent = "Loading…"; return; }
+  if (!session) { sub.textContent = "This page is private. Log in to continue."; loginForm.hidden = false; return; }
+  sub.textContent = cfg.sub;
+  app.hidden = false;
+  if (current === tab && rows) return draw();             // already loaded: just redraw
+  current = tab; search.value = ""; closeEditor(); rows = null; items.replaceChildren(); load();
+}
+
+async function load() {
+  const cfg = TABS[current], id = ++loadId;
+  say("Loading…");
+  let q = sb.from(cfg.table).select("*");
+  for (const [k, v] of Object.entries(cfg.filter || {})) q = q.eq(k, v);
+  const { data, error } = await q.order(cfg.order, { ascending: false, nullsFirst: false }).order("id");
+  if (id !== loadId) return;            // newer load or logout happened
+  if (error) return say(error.message);
+  rows = data || [];
+  draw();
+}
+
+function draw() {
+  if (!current || !rows) return;        // nothing loaded yet
+  const cfg = TABS[current], q = search.value.trim().toLowerCase();
+  const shown = rows.filter(r => !q || cfg.fields.some(f => String(r[f.key] ?? "").toLowerCase().includes(q)));
+  items.replaceChildren(...shown.map(r => makeCard(cfg, r)));
+  say(shown.length ? "" : rows.length ? "No matches." : `No ${cfg.noun}s yet. Click "+ Add".`);
+}
+
+function makeCard(cfg, r) {
+  const [first, ...rest] = cfg.fields, top = [], body = [], tail = [];
+  for (const f of rest) {
+    const v = r[f.key];
+    if (v == null || v === "") continue;
+    if (f.type === "select") top.unshift(el("span", { className: "medal " + (BADGE[v] || "rank"), textContent: v }));
+    else if (f.type === "date") top.push(el("span", { className: "year", textContent: f.label + " " + v }));
+    else if (f.type === "stars") {
+      const n = Math.max(0, Math.min(5, Math.round(v)));
+      body.push(el("p", {}, el("b", { textContent: f.label + " " }), el("span", { className: "stars", textContent: "★".repeat(n) + "☆".repeat(5 - n) })));
+    }
+    else if (f.type === "textarea") body.push(el("p", { className: "body", textContent: v }));
+    else if (f.type === "tag") tail.push(el("div", { className: "tags" }, el("span", { className: "tag", textContent: v })));
+    else if (f.type === "url") { const u = safeUrl(v); if (u) tail.push(el("a", { className: "link", href: u, target: "_blank", rel: "noopener noreferrer", textContent: "Open link ↗" })); }
+    else body.push(el("p", {}, el("b", { textContent: f.label + ": " }), String(v)));
+  }
+  return el("div", { className: "card" }, ...top, el("h3", { textContent: r[first.key] }), ...body, ...tail,
+    el("div", { className: "row" },
+      el("button", { className: "btn ghost sm", type: "button", textContent: "Edit", onclick: () => openEditor(r) }),
+      el("button", { className: "btn ghost sm danger", type: "button", textContent: "Delete", onclick: () => remove(r) })));
+}
+
+function openEditor(row = null) {
+  const cfg = TABS[current];
+  editing = row;
+  const fields = cfg.fields.map(f => {
+    const input = f.type === "textarea" ? el("textarea", { rows: 6 })
+      : f.type === "select" ? el("select", {}, ...f.options.map(o => el("option", { value: o, textContent: o })))
+      : el("input", { type: { date: "date", url: "url", stars: "number" }[f.type] || "text" });
+    if (f.type === "stars") Object.assign(input, { min: 1, max: 5, placeholder: "1–5" });
+    Object.assign(input, { name: f.key, required: !!f.required });
+    input.value = row?.[f.key] ?? (f.type === "select" ? f.options[0] : "");
+    return el("label", { textContent: f.label }, input);
+  });
+  editor.replaceChildren(el("h3", { textContent: (row ? "Edit " : "New ") + cfg.noun }), ...fields,
+    el("div", { className: "row" },
+      el("button", { className: "btn", type: "submit", textContent: "Save" }),
+      el("button", { className: "btn ghost", type: "button", textContent: "Cancel", onclick: closeEditor })));
+  editor.hidden = false;
+  editor.scrollIntoView({ behavior: "smooth", block: "start" });
+  editor.elements[0].focus({ preventScroll: true });
+}
+
+function closeEditor() { editing = null; editor.hidden = true; editor.replaceChildren(); }
+
+editor.addEventListener("submit", async e => {
+  e.preventDefault();
+  const cfg = TABS[current], data = {}, saveBtn = editor.querySelector("[type=submit]");
+  for (const f of cfg.fields) {
+    const v = editor.elements.namedItem(f.key).value.trim();
+    data[f.key] = v === "" ? null : f.type === "stars" ? Number(v) : v;
+  }
+  saveBtn.disabled = true; say("Saving…");
+  const { error } = editing
+    ? await sb.from(cfg.table).update({ ...data, updated_at: new Date().toISOString() }).eq("id", editing.id)
+    : await sb.from(cfg.table).insert({ ...data, ...cfg.filter });
+  if (error) { saveBtn.disabled = false; return say(error.message); }
+  closeEditor(); load();
+});
+
+async function remove(r) {
+  const cfg = TABS[current];
+  if (!confirm(`Delete "${r[cfg.fields[0].key]}"?`)) return;
+  const { error } = await sb.from(cfg.table).delete().eq("id", r.id);
+  if (error) return say(error.message);
+  if (editing && editing.id === r.id) closeEditor();
+  load();
+}
+
+function setAuthUI() {
+  document.body.classList.toggle("authed", !!session);
+  authBtn.textContent = session ? "Log out" : "Log in";
+}
+
+if (sb) sb.auth.onAuthStateChange((_event, s) => {
+  const changed = !authReady || !!s !== !!session;
+  session = s; authReady = true;
+  if (!changed) return;                                   // token refresh: keep what you're doing
+  current = null; loadId++; rows = null; items.replaceChildren(); closeEditor();   // wipe private data
+  setAuthUI();
+  setTimeout(route, 0);                                   // don't call Supabase inside this callback
+});
+
+loginForm.addEventListener("submit", async e => {
+  e.preventDefault();
+  const b = loginForm.querySelector("button");
+  b.disabled = true; say("Logging in…");
+  const { error } = await sb.auth.signInWithPassword({ email: $("email").value.trim(), password: $("password").value });
+  b.disabled = false; $("password").value = "";
+  say(error ? error.message : "");
+});
+
+authBtn.addEventListener("click", async () => {
+  if (!session) { if (!isTab(location.hash.slice(1))) location.hash = Object.keys(TABS)[0]; return; }
+  await sb.auth.signOut();
+  location.hash = "portfolio";
+});
+
+$("add").addEventListener("click", () => openEditor());
+search.addEventListener("input", draw);
+window.addEventListener("hashchange", () => {
+  route();
+  const h = location.hash.slice(1);
+  if (h === "portfolio" || isTab(h)) window.scrollTo(0, 0);
+});
+setAuthUI();
+route();
 </script>
 </body>
 </html>
