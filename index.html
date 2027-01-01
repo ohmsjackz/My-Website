@@ -15,8 +15,8 @@
   })();
 </script>
 <style>
-:root{--bg:#fff;--bg2:#f5f5f7;--card:#fff;--text:#1d1d1f;--muted:#6e6e73;--line:#d2d2d7;--accent:#0071e3;--nav:rgba(255,255,255,.72);color-scheme:light}
-[data-theme=dark]{--bg:#000;--bg2:#0d0d0f;--card:#1c1c1e;--text:#f5f5f7;--muted:#a1a1a6;--line:#2c2c2e;--accent:#2997ff;--nav:rgba(0,0,0,.72);color-scheme:dark}
+:root{--bg:#fff;--bg2:#f5f5f7;--card:#fff;--text:#1d1d1f;--muted:#6e6e73;--line:#d2d2d7;--accent:#0071e3;--nav:rgba(255,255,255,.85);color-scheme:light}
+[data-theme=dark]{--bg:#000;--bg2:#0d0d0f;--card:#1c1c1e;--text:#f5f5f7;--muted:#a1a1a6;--line:#2c2c2e;--accent:#2997ff;--nav:rgba(0,0,0,.85);color-scheme:dark}
 *{margin:0;padding:0;box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
@@ -24,16 +24,24 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Ne
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
 
-nav{position:sticky;top:0;z-index:10;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 max(22px,calc((100% - 980px)/2));background:var(--nav);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
-nav .logo{font-weight:600;font-size:1rem;white-space:nowrap}
-nav .tabs{display:flex;gap:18px;overflow-x:auto}
+nav{position:sticky;top:0;z-index:10;display:flex;flex-direction:column;padding:10px 16px;background:var(--nav);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line);gap:8px}
+.nav-top{display:flex;align-items:center;justify-content:space-between;width:100%}
+nav .logo{font-weight:600;font-size:1rem}
+nav .tabs{display:flex;gap:16px;overflow-x:auto;padding-bottom:4px;width:100%;scrollbar-width:none}
+nav .tabs::-webkit-scrollbar{display:none}
 nav .tabs a{color:var(--text);opacity:.8;font-size:.8rem;white-space:nowrap}
 nav .tabs a:hover{opacity:1;text-decoration:none}
-nav .tabs a.active{opacity:1;color:var(--accent)}
+nav .tabs a.active{opacity:1;color:var(--accent);font-weight:600}
 body:not(.authed) nav .tabs a.priv::after{content:" 🔒";font-size:.75em}
-nav .actions{display:flex;gap:8px}
-.pill{background:none;border:1px solid var(--line);color:var(--text);border-radius:980px;padding:5px 14px;font-size:.78rem;cursor:pointer;font-family:inherit;white-space:nowrap}
+nav .actions{display:flex;gap:6px}
+.pill{background:none;border:1px solid var(--line);color:var(--text);border-radius:980px;padding:4px 12px;font-size:.75rem;cursor:pointer;font-family:inherit;white-space:nowrap}
 .pill:hover{border-color:var(--accent)}
+
+@media(min-width:768px){
+  nav{flex-direction:row;align-items:center;justify-content:space-between;height:52px;padding:0 max(22px,calc((100% - 980px)/2));gap:16px}
+  .nav-top{width:auto}
+  nav .tabs{width:auto;overflow-x:visible}
+}
 
 section{padding:110px 22px}
 .wrap{max-width:980px;margin:0 auto}
@@ -106,17 +114,19 @@ textarea{resize:vertical}
 <body>
 
 <nav>
-  <div class="logo">Atipong Sojirat</div>
+  <div class="nav-top">
+    <div class="logo">Atipong Sojirat</div>
+    <div class="actions">
+      <button id="theme" class="pill" type="button">Dark mode</button>
+      <button id="auth" class="pill" type="button">Log in</button>
+    </div>
+  </div>
   <div class="tabs">
     <a href="#portfolio" data-tab="portfolio">Portfolio</a>
     <a href="#competitions" data-tab="competitions" class="priv">Competitions</a>
     <a href="#calendar" data-tab="calendar" class="priv">Calendar & Logs</a>
     <a href="#guides" data-tab="guides" class="priv">Guides</a>
     <a href="#notes" data-tab="notes" class="priv">Notes</a>
-  </div>
-  <div class="actions">
-    <button id="theme" class="pill" type="button">Dark mode</button>
-    <button id="auth" class="pill" type="button">Log in</button>
   </div>
 </nav>
 
@@ -202,7 +212,7 @@ textarea{resize:vertical}
         <div class="toolbar">
           <input id="search" type="search" placeholder="Search entries...">
           <button id="add" class="btn" type="button">+ Add New</button>
-          <button id="ai-export" class="btn ghost" type="button" title="Copy all data as JSON to feed an AI for weak-point analysis">🤖 Export for AI</button>
+          <button id="ai-export" class="btn ghost" type="button" title="Copy all data as JSON to feed an AI">🤖 Export for AI</button>
         </div>
         <form id="editor" class="card editor" hidden></form>
         <div id="items" class="grid"></div>
@@ -268,7 +278,7 @@ Object.entries(CONTACT).forEach(([key, value]) => {
   if (!value.trim()) return;
   const card = document.createElement("div");
   card.className = "card contact-card";
-  card.innerHTML = `<h3>key</h3><ahref="{key}</h3><a href="key</h3><ahref="{key==='Email'?'mailto:'+value:key==='Phone'?'tel:'+value:value}" target="_blank">{value}</a>`;
+  card.innerHTML = `<h3>${key}</h3><a href="${key==='Email'?'mailto:'+value:key==='Phone'?'tel:'+value:value}" target="_blank">${value}</a>`;
   list.appendChild(card);
 });
 document.getElementById("year").textContent = new Date().getFullYear();
@@ -284,23 +294,23 @@ themeBtn.addEventListener("click", () => {
 themeBtn.textContent = root.dataset.theme === "dark" ? "Light mode" : "Dark mode";
 
 /* Supabase & App State */
-const  = id => document.getElementById(id);
+const $ = id => document.getElementById(id);
 const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 let session = null, authReady = !sb, current = null, rows = null, editing = null, loadId = 0;
 
 const say = t => { msg.textContent = t; };
 const isTab = h => Object.prototype.hasOwnProperty.call(TABS, h);
 function el(tag, props = {}, ...kids) { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; }
-function safeUrl(u) { try { const x = new URL(u); return /^https?:/.test(x.protocol) ? x.href : ""; } catch { return ""; } }
+function safeUrl(u) { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : ""; } catch { return ""; } }
 
 function route() {
   const h = location.hash.slice(1), tab = isTab(h) ? h : "portfolio";
   document.querySelectorAll("nav .tabs a").forEach(a => a.classList.toggle("active", a.dataset.tab === tab));
-  ('page-portfolio').hidden = tab !== "portfolio";
-  (′page−private′).hidden=tab==="portfolio";if(tab==="portfolio")return;constcfg=TABS[tab],sub=('page-private').hidden = tab === "portfolio";
+  $('page-portfolio').hidden = tab !== "portfolio";
+  $('page-private').hidden = tab === "portfolio";
   if (tab === "portfolio") return;
 
-  const cfg = TABS[tab], sub = (′page−private′).hidden=tab==="portfolio";if(tab==="portfolio")return;constcfg=TABS[tab],sub=('p-sub');
+  const cfg = TABS[tab], sub = $('p-sub');
   $('p-title').textContent = cfg.title;
   loginForm.hidden = app.hidden = true;
   say("");
@@ -392,4 +402,56 @@ editor.addEventListener("submit", async e => {
 
 async function remove(r) {
   const cfg = TABS[current];
-  if (!confirm(`Delete this item?`)) return
+  if (!confirm(`Delete this item?`)) return;
+  const { error } = await sb.from(cfg.table).delete().eq("id", r.id);
+  if (error) return say(error.message);
+  if (editing && editing.id === r.id) closeEditor();
+  load();
+}
+
+const loginForm = $('login'), app = $('app'), editor = $('editor'), items = $('items'), search = $('search'), msg = $('msg'), authBtn = $('auth');
+
+function setAuthUI() {
+  document.body.classList.toggle("authed", !!session);
+  authBtn.textContent = session ? "Log out" : "Log in";
+}
+
+if (sb) sb.auth.onAuthStateChange((_e, s) => {
+  const changed = !authReady || !!s !== !!session;
+  session = s; authReady = true;
+  if (!changed) return;
+  current = null; loadId++; rows = null; items.replaceChildren(); closeEditor();
+  setAuthUI();
+  setTimeout(route, 0);
+});
+
+loginForm.addEventListener("submit", async e => {
+  e.preventDefault();
+  const b = loginForm.querySelector("button");
+  b.disabled = true; say("Logging in…");
+  const { error } = await sb.auth.signInWithPassword({ email: $('email').value.trim(), password: $('password').value });
+  b.disabled = false; $('password').value = "";
+  say(error ? error.message : "");
+});
+
+authBtn.addEventListener("click", async () => {
+  if (!session) { location.hash = "competitions"; return; }
+  await sb.auth.signOut();
+  location.hash = "portfolio";
+});
+
+$('add').addEventListener("click", () => openEditor());
+search.addEventListener("input", draw);
+$('ai-export').addEventListener("click", () => {
+  const exportData = JSON.stringify(rows, null, 2);
+  navigator.clipboard.writeText(exportData).then(() => {
+    alert("Copied all current tab data to clipboard! You can now paste it into ChatGPT or Claude and ask: 'Analyze my logs and competitions, and tell me my weak points and how to improve.'");
+  });
+});
+
+window.addEventListener("hashchange", route);
+setAuthUI();
+route();
+</script>
+</body>
+</html>
